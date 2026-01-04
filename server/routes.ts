@@ -78,40 +78,44 @@ export async function registerRoutes(
       const csvData = req.file.buffer.toString("utf-8");
       
       parse(csvData, {
-        columns: true,
+        columns: false, // Don't assume header
         skip_empty_lines: true,
         trim: true
-      }, async (err, records: any[]) => {
+      }, async (err, records: any[][]) => {
         if (err) return res.status(400).json({ message: "Invalid CSV format" });
 
         const sitesToProcess: { id: number, url: string }[] = [];
         let createdCount = 0;
+        const urlRegex = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
 
-        for (const record of records) {
-          // Expect 'url' or 'URL' or 'Website' column
-          const url = record.url || record.URL || record.Website || record.website;
-          if (url) {
-            try {
-              // Normalize URL
-              let normalizedUrl = url.startsWith('http') ? url : `https://${url}`;
-              
-              const site = await storage.createSite({
-                url: normalizedUrl,
-                name: record.name || new URL(normalizedUrl).hostname,
-                status: 'pending'
-              });
-              sitesToProcess.push({ id: site.id, url: site.url });
-              createdCount++;
-            } catch (e) {
-              console.error(`Failed to create site for ${url}:`, e);
+        for (const row of records) {
+          for (const cell of row) {
+            if (!cell) continue;
+            const matches = String(cell).match(urlRegex);
+            if (matches) {
+              for (const url of matches) {
+                try {
+                  const site = await storage.createSite({
+                    url,
+                    name: new URL(url).hostname,
+                    status: 'pending'
+                  });
+                  sitesToProcess.push({ id: site.id, url: site.url });
+                  createdCount++;
+                } catch (e) {
+                  // Likely duplicate URL, skip
+                  console.log(`Skipping duplicate or invalid URL: ${url}`);
+                }
+              }
             }
           }
         }
 
-        // Trigger batch processing
-        processSiteBatch(sitesToProcess);
+        if (sitesToProcess.length > 0) {
+          processSiteBatch(sitesToProcess);
+        }
 
-        res.json({ message: `Uploaded ${createdCount} sites. Processing started.` });
+        res.json({ message: `Extracted and started processing ${createdCount} links.` });
       });
 
     } catch (e) {
