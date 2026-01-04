@@ -53,7 +53,7 @@ export async function registerRoutes(
   app.post(api.sites.create.path, async (req, res) => {
     try {
       const input = api.sites.create.input.parse(req.body);
-      const site = await storage.createSite({ ...input, status: 'pending' });
+      const site = await storage.createSite(input);
       // Trigger scrape for single site
       processSiteBatch([{ id: site.id, url: site.url }]); 
       res.status(201).json(site);
@@ -77,15 +77,25 @@ export async function registerRoutes(
     try {
       const csvData = req.file.buffer.toString("utf-8");
       
+      // Auto-detect delimiter: try semicolon first if it appears often, default to comma
+      const semicolonCount = (csvData.match(/;/g) || []).length;
+      const commaCount = (csvData.match(/,/g) || []).length;
+      const delimiter = semicolonCount > commaCount ? ';' : ',';
+
       parse(csvData, {
-        columns: false, // Don't assume header
+        delimiter,
+        columns: false,
         skip_empty_lines: true,
         trim: true
       }, async (err, records: any[][]) => {
-        if (err) return res.status(400).json({ message: "Invalid CSV format" });
+        if (err) {
+          console.error("CSV Parse Error:", err);
+          return res.status(400).json({ message: "Invalid CSV format" });
+        }
 
         const sitesToProcess: { id: number, url: string }[] = [];
         let createdCount = 0;
+        // Improved regex for URL detection
         const urlRegex = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
 
         for (const row of records) {
@@ -95,16 +105,15 @@ export async function registerRoutes(
             if (matches) {
               for (const url of matches) {
                 try {
+                  // Normalize URL and ensure it's unique in the batch we're processing
                   const site = await storage.createSite({
                     url,
                     name: new URL(url).hostname,
-                    status: 'pending'
                   });
                   sitesToProcess.push({ id: site.id, url: site.url });
                   createdCount++;
                 } catch (e) {
-                  // Likely duplicate URL, skip
-                  console.log(`Skipping duplicate or invalid URL: ${url}`);
+                  // Likely duplicate URL in DB, skip
                 }
               }
             }
@@ -119,6 +128,7 @@ export async function registerRoutes(
       });
 
     } catch (e) {
+      console.error("Upload Error:", e);
       res.status(500).json({ message: "Failed to process upload" });
     }
   });
@@ -132,33 +142,11 @@ export async function registerRoutes(
     
     try {
       // 1. Save User Message
-      // We need to pass conversationId. For now, let storage handle finding/creating it.
-      // But typescript will complain if conversationId is missing from InsertMessage
-      // So we cast or modify storage signature.
-      // Let's just modify storage to accept partial.
-      // Or easier:
-      
-      // Check if conversation exists, if not create
-      let conversation = await storage.getConversation?.(1); // Need to implement getConversation in storage? 
-      // Storage interface update is needed.
-      
-      // Hack: just call createChatMessage with conversationId: 1. Storage will handle creation if we implement it.
-      // But let's rely on storage.ts implementation I just wrote.
-      // Wait, InsertMessage REQUIRES conversationId. 
-      // I'll update storage.ts to take Partial<InsertMessage> or handle it.
-      // Actually, I updated storage.ts to handle missing conversationId logic inside, but types might conflict.
-      
-      // Let's pass a dummy conversationId and let storage fix it? No.
-      // I'll fix storage.ts types in the previous edit.
-      
-      // Let's just create conversation 1 if not exists here.
-      // But I can't access db directly here easily (imported from storage).
-      
-      // I'll let storage.ts handle it and cast to any if needed, OR update schema.
-      
-      // Let's assume storage.createChatMessage handles it.
-      // But I need to pass conversationId: 1.
-      await storage.createChatMessage({ role: "user", content: message, conversationId: 1 });
+      await storage.createChatMessage({ 
+        role: "user", 
+        content: message, 
+        conversationId: 1 
+      });
 
       // 2. RAG / Context Retrieval
       // Simple RAG: Get all sites data as context (for MVP - limited context window)

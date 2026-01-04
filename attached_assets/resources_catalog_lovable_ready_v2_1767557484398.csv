@@ -1,0 +1,92 @@
+title;url;category;tags;description
+;https://www.allaboutcircuits.com;Electronics & Engineering;;Electronics tutorials, news, and forum for hobbyists and professionals.
+;https://www.eeweb.com;Electronics & Engineering;;Community site with articles, tools and resources for electrical engineers.
+;https://www.electronicsforu.com;Electronics & Engineering;;Magazine and resources focused on electronics projects and industry news.
+;https://www.electronics-tutorials.ws/;Electronics & Engineering;;Clear tutorials covering basic to advanced electronics concepts.
+;https://www.electronicdesign.com/;Electronics & Engineering;;Design articles, news, and tools for electronic system designers.
+;https://www.electroschematics.com/;Electronics & Engineering;;Large collection of electronics projects and schematics.
+;https://www.circuitstoday.com/;Electronics & Engineering;;Tutorials, projects and articles for electronics learners.
+;https://www.circuit-diagram.org/editor/;Electronics & Engineering;;Browser-based circuit diagram editor for quick schematics.
+;https://www.snapeda.com/;Electronics & Engineering;;Component footprints and 3D models for PCB design.
+;https://www.samacsys.com/;Electronics & Engineering;;Supplier of component CAD models and libraries.
+;https://app.ultralibrarian.com;Electronics & Engineering;;Library of PCB footprints and schematic symbols.
+;https://www.datasheets.com/;Electronics & Engineering;;Searchable component datasheets and technical specs.
+;https://www.onsemi.com/;Electronics & Engineering;;Semiconductor products, datasheets and design resources.
+;https://www.powerelectronicsnews.com/;Electronics & Engineering;;Coverage of power electronics industry, converters and devices.
+;https://www.eetimes.com/;Electronics & Engineering;;Industry news and analysis for electronic systems designers.
+;https://www.edn.com/;Electronics & Engineering;;Technical articles, design ideas and industry news for engineers.
+;https://howtomechatronics.com/;Electronics & Engineering;;Hands-on mechatronics projects, tutorials and videos.
+;https://randomnerdtutorials.com/;Electronics & Engineering;;Practical tutorials for microcontrollers like ESP32 and Arduino.
+;https://www.embedded.com/;Electronics & Engineering;;News, articles and design resources for embedded systems engineers.
+;https://embeddedartistry.com/;Electronics & Engineering;;Guides and best practices for embedded software and systems.
+;https://www.fpga4fun.com/;Electronics & Engineering;;FPGA projects, tutorials and experiments for learning digital design.
+;http://www.microgridinstitute.org/;Electronics & Engineering;;Research and resources focused on microgrids and distributed energy.
+;https://www.plexim.com/;Electronics & Engineering;;Simulation tools and products for power electronics and converters.
+;https://wiki-power.com/en/;Electronics & Engineering;;Reference wiki for power electronics concepts and designs.
+;https://pinoutguide.com/;Electronics & Engineering;;Pinouts for many connectors, boards and hardware interfaces.
+;https://wavedrom.com/;Electronics & Engineering;;Text-driven timing diagram editor and visualizer.
+;https://www.overleaf.com/learn/latex/CircuiTikz_package;Electronics & Engineering;;Documentation for drawing circuits in LaTeX with circuitikz.
+;https://www.electronicshub.org/;Electronics & Engineering;;Project tutorials, articles and component guides for hobbyists.
+;https://www.electronics-notes.com/;Electronics & Engineering;;Reference material on electronics theory and circuits.
+;https://www.electronicproducts.com/;Electronics & Engineering;;Product news and design resources for electronic components.
+;https://github.com;Programming, AI & Machine Learning;;Code hosting, collaboration, and open-source projects.
+;https://realpython.com/;Programming, AI & Machine Learning;;Tutorials and guides for Python developers.
+;https://docs.python.org/3/;Programming, AI & Machine Learning;;Official Python documentation and language reference.
+;https://huggingface.co/;Programming, AI & Machine Learning;;Models, datasets, and tools for NLP and machine learning.
+;https://paperswithcode.com/;Programming, AI & Machine Learning;;ML papers paired with code and leaderboards.
+;https://madewithml.com/;Programming, AI & Machine Learning;;Practical ML project guides and tutorials.
+;https://towardsdatascience.com/;Programming, AI & Machine Learning;;Articles and tutorials on data science and ML.
+;https://openai.com/blog/;Programming, AI & Machine Learning;;News and research from OpenAI (AI research and product updates).
+;https://www.fritz.ai/;Programming, AI & Machine Learning;;Tools and SDKs to help build on-device ML models.
+;https://ujjwalkarn.me/;Programming, AI & Machine Learning;;Data science tutorials, notebooks and insights.
+;https://nanonets.com/;Programming, AI & Machine Learning;;Automated OCR and ML model services.
+;https://www.hackerrank.com/;Programming, AI & Machine Learning;;Coding challenges and interview practice.
+;https://www.hackerearth.com/;Programming, AI & Machine Learning;;Coding challenges, competitions and hiring platform.
+;https://edabit.com/;Programming, AI & Machine Learning;;Short interactive coding problems to build skills.
+;https://visualgo.net/en;Programming, AI & Machine Learning;;Animated visualizations of algorithms and data structures.
+;https://mermaid.live;Programming, AI & Machine Learning;;Create diagrams from text using Mermaid syntax.
+;https://poe.com;Programming, AI & Machine Learning;;Platform aggregating multiple AI assistants and bots.
+;https://sysidentpy.org/;Programming, AI & Machine Learning;;Python library for dynamic modeling and forecasting.
+;https://archive.ics.uci.edu/;Programming, AI & Machine Learning;;Classic datasets repository for ML experiments.
+;https://arxiv.org/;Research & Scientific Databases;;Preprint server for research papers across many fields.
+;https://www.ncbi.nlm.nih.gov/;Research & Scientific Databases;;Biomedical literature, databases and tools.
+;https://www.jstor.org;Research & Scientific Databases;;Archive of scholarly journals, books and primary sources.
+;https://link.springer.com/;Research & Scientific Databases;;Access to Springer journals, books and conference proceedings.
+;https://onlinelibrary.wiley.com/;Research & Scientific Databases;;Journals and books across science and engineering disciplines.
+;https://www.mdpi.com/;Research & Scientific Databases;;Open-access publisher with many scientific journals.
+;https://www.pnas.org/;Research & Scientific Databases;;Proceedings of the National Academy of Sciences, research articles.
+;https://www.researchgate.net/;Research & Scientific Databases;;Academic social network for sharing papers and collaboration.
+;https://academictorrents.com/;Research & Scientific Databases;;Decentralized repository for large research datasets.
+;https://www.base-search.net/;Research & Scientific Databases;;Multidisciplinary search engine for academic documents.
+;https://www.worldcat.org/;Research & Scientific Databases;;Global catalog of library collections and holdings.
+;https://www.proquest.com/;Research & Scientific Databases;;Subscription database for theses, dissertations and articles.
+;https://ethos.bl.uk/;Research & Scientific Databases;;British library service for doctoral theses.
+;https://ocw.mit.edu/;Education & Courses;;Free lecture notes, videos and exams from MIT courses.
+;https://www.intel.com/content/www/us/en/developer/topic-technology/artificial-intelligence/training/courses.html;Education & Courses;;Intel's training material on AI and related technologies.
+;https://www.netacad.com/portal/learning;Education & Courses;;Cisco Networking Academy and Linux learning resources.
+;https://free4arab.net/;Education & Courses;;Aggregator for free Arabic-language courses.
+;https://techcampus.com/;Education & Courses;;Arabic-language tech courses and tutorials.
+;https://www.tutorialspoint.com/;Education & Courses;;Wide range of programming and engineering tutorials.
+;https://archive.org/;Books & Libraries;;Digital library with books, audio, video and web archives.
+;https://annas-archive.org/;Books & Libraries;;Mirror and alternative sites indexing e-books (user provided).
+;https://www.pdfdrive.com/;Books & Libraries;;Search engine for PDF books and documents.
+;https://libgen.li/;Books & Libraries;;Searchable catalog of scanned books and papers.
+;https://www.kotobgy.com;Books & Libraries;;Arabic books repository and downloads.
+;https://agetintopc.com/;Tools, Software & Utilities;;Sites for downloading software installers and repacks (user-provided).
+;https://downloadly.net/;Tools, Software & Utilities;;Software download site.
+;https://freecoursesonline.me/;Tools, Software & Utilities;;Aggregator of free/pirated course links (user provided).
+;https://mixkit.co/;Tools, Software & Utilities;;Free stock video and audio assets.
+;https://www.manualslib.com/;Tools, Software & Utilities;;Searchable collection of product manuals.
+;https://htmlcolorcodes.com/;Tools, Software & Utilities;;Interactive color picker and color tools.
+;https://www.solidfiles.com/;Tools, Software & Utilities;;File hosting and sharing service.
+;https://datasetsearch.research.google.com/;Search Engines & Academic Indexes;;Search engine for datasets across the web.
+;https://www.refseek.com/;Search Engines & Academic Indexes;;Academic search engine for students and researchers.
+;https://yandex.com/;Search Engines & Academic Indexes;;Russian search engine with broad web search capabilities.
+;https://www.howstuffworks.com/;General Knowledge & Reference;;Explanations and articles about how everyday things work.
+;https://search.creativecommons.org/;General Knowledge & Reference;;Search for openly licensed media and creative works.
+;https://www.wordnik.com;General Knowledge & Reference;;Extensive online dictionary and example usage.
+;https://hackaday.com/;Miscellaneous / Other;;Projects, hacks and news from the maker community.
+;https://www.hackthissite.org/;Miscellaneous / Other;;Interactive challenges to learn web security and hacking basics.
+;https://www.exploit-db.com/;Miscellaneous / Other;;Repository of public exploits and vulnerability proof-of-concepts.
+;https://torrentgalaxy.to/;Miscellaneous / Other;;Torrent indexing site (user-provided).
+;https://glodls.to/;Miscellaneous / Other;;Torrent index and magnet link search (user-provided).
