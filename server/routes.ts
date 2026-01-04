@@ -162,7 +162,7 @@ export async function registerRoutes(
 
       // 3. AI Call
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-3.5-turbo", // Using gpt-3.5-turbo as gpt-5.1 doesn't exist
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: message }

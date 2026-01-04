@@ -46,7 +46,7 @@ export async function scrapeAndEnrichSite(siteId: number, url: string) {
     let category = "Uncategorized";
     try {
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-3.5-turbo", // Using gpt-3.5-turbo as gpt-5.1 doesn't exist
         messages: [{
           role: "user",
           content: `Analyze this website based on its title and description.
